@@ -2,11 +2,11 @@ import tensorflow as tf
 from keras import layers, Model
 
 def conv_block(x, filters, name):
-    """Two Conv + BN + ReLU"""
-    x = layers.Conv2D(filters, 3, padding="same", use_bias=False, name=f"{name}_conv1")(x)
-    x = layers.BatchNormalization(name=f"{name}_bn1")(x)
-    x = layers.ReLU(name=f"{name}_relu1")(x)
 
+    # names must be unique, otherwise excepts
+    x = layers.Conv2D(filters, 3, padding="same", use_bias=False, name=f"{name}_conv1")(x)
+    x = layers.BatchNormalization(name=f"{name}_bn1")(x) 
+    x = layers.ReLU(name=f"{name}_relu1")(x)
     x = layers.Conv2D(filters, 3, padding="same", use_bias=False, name=f"{name}_conv2")(x)
     x = layers.BatchNormalization(name=f"{name}_bn2")(x)
     x = layers.ReLU(name=f"{name}_relu2")(x)
@@ -50,7 +50,7 @@ def build_unet(in_channel=15, base_filters=64):
     u1 = layers.Concatenate(name="cat1")([u1, x1])
     d1 = conv_block(u1, base_filters, "dec1")
 
-    # ------ Output ------
+    # output. no need to activate here
     outputs = layers.Conv2D(
         3, 1,
         padding="same",
